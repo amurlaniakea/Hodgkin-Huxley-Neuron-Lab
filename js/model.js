@@ -61,4 +61,7 @@ function propagate({ na = 1, k = 1, N = 100, dx = 0.05, total = 8, dt = 0.002 } 
   const a = arrival[30], b = arrival[70];
   return { frames, velocity: a !== null && b !== null ? 40 * dx / (b - a) * 10 : null }; // m/s
 }
-if (typeof module !== 'undefined') module.exports = { P, rates, init, step, simulate, propagate };
+// Guided-class experiments
+const PRESETS = [[0,30,100,100],[2,45,100,100],[10,1,100,100],[10,45,100,100],[10,30,15,100],[10,1,100,20]]
+  .map(([I, dur, na, k]) => ({ I, dur, na, k }));
+if (typeof module !== 'undefined') module.exports = { PRESETS, P, rates, init, step, simulate, propagate };

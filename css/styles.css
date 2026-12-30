@@ -16,3 +16,8 @@ canvas{display:block;width:100%;height:230px;background:var(--panel);border-radi
 .controls label{display:block;font-size:.9rem;color:var(--soft)}input{width:100%;accent-color:var(--volt)}
 footer{color:var(--soft);border-top:1px solid var(--line);margin-top:32px}
 .magopredator{color:#2ecc71;font-weight:700}.spain{color:#ff4d4d;font-weight:700}
+#lessons{display:flex;flex-wrap:wrap;gap:8px}#lessons button{cursor:pointer}
+#lessons button[aria-pressed=true]{background:var(--volt);color:var(--bg);font-weight:700}
+#story{min-height:3em;border-left:3px solid var(--volt);padding-left:12px;max-width:70ch}
+#phase{font-family:Georgia,serif;font-size:1.2rem;color:var(--volt)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:2px}

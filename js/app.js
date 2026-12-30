@@ -59,6 +59,7 @@ function draw() {
   membrane(p); axon();
   plot('volt', [['v', '--volt'], ['lif', '--lif']], -90, 60, p.t);
   plot('gates', [['m', '--na'], ['h', '--lif'], ['n', '--k']], 0, 1, p.t);
+  if (typeof aula === 'function') aula(p, i);
 }
 function status() {
   $('count').textContent = `${T.spikes[lang]}: HH ${data.spikes} · LIF ${data.lifSpikes}`;
@@ -82,6 +83,6 @@ for (const id of ['na', 'k']) $(id).onchange = () => update(true);
 addEventListener('resize', draw);
 let last = 0;
 requestAnimationFrame(function loop(now) {
-  if (running && now - last > 40) { frame++; last = now; draw(); }
+  if (running && now - last > +$('speed').value) { frame++; last = now; draw(); }
   requestAnimationFrame(loop);
 });

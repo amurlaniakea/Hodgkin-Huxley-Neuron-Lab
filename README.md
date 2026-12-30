@@ -3,16 +3,22 @@
 **Demo:** https://amurlaniakea.github.io/Hodgkin-Huxley-Neuron-Lab/
 
 ## Español
+Clase guiada con 6 experimentos, fases en directo, corrientes iónicas, curva f–I, control del tiempo y exportación CSV.
+
 Laboratorio educativo y visual, sin dependencias: canales de Na⁺ y K⁺ animados, potencial de acción, compuertas m/h/n, comparación con Integrate-and-Fire y propagación por el axón (ecuación del cable).
 Uso: abre `index.html` o `python3 -m http.server 8000`. Tests: `node --test tests/*.test.js`.
 Límites: axón gigante de calamar a 6,3 °C, integración de Euler explícita; no es una herramienta clínica.
 
 ## English
+Six guided experiments, live phases, ionic currents, f–I curve, time scrubbing and CSV export.
+
 Dependency-free visual teaching lab: animated Na⁺ and K⁺ channels, action potential, m/h/n gates, Integrate-and-Fire comparison and axonal propagation (cable equation).
 Run: open `index.html` or `python3 -m http.server 8000`. Tests: `node --test tests/*.test.js`.
 Limits: squid giant axon at 6.3 °C, explicit Euler integration; not a clinical tool.
 
 ## Français
+Six expériences guidées, phases en direct, courants ioniques, courbe f–I, contrôle du temps et export CSV.
+
 Laboratoire pédagogique visuel sans dépendances : canaux Na⁺ et K⁺ animés, potentiel d’action, portes m/h/n, comparaison avec l’Integrate-and-Fire et propagation axonale (équation du câble).
 Utilisation : ouvrir `index.html` ou `python3 -m http.server 8000`. Tests : `node --test tests/*.test.js`.
 Limites : axone géant de calmar à 6,3 °C, intégration d’Euler explicite ; pas un outil clinique.

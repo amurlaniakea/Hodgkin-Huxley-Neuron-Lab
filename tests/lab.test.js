@@ -20,8 +20,16 @@ test('tres idiomas completos y todas las claves existen', () => {
   for (const m of fs.readFileSync('index.html', 'utf8').matchAll(/data-i18n="(\w+)"/g)) assert.ok(T[m[1]], m[1]);
 });
 test('SPDX y autoría', () => {
-  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js']) {
+  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js']) {
     const s = fs.readFileSync(f, 'utf8');
     assert.match(s, /SPDX-License-Identifier: AGPL-3\.0-or-later/); assert.match(s, /Pedro Sordo Martínez/);
   }
+});
+test('los experimentos guiados hacen lo que explican', () => {
+  const { PRESETS } = require('../js/model.js');
+  const r = PRESETS.map(p => simulate({ ...p, na: p.na / 100, k: p.k / 100 }));
+  assert.deepStrictEqual([0, 1, 2, 4].map(i => r[i].spikes), [0, 0, 1, 0]);
+  assert.ok(r[3].spikes >= 2);
+  const width = x => x.out.filter(q => q.v > -20).length;
+  assert.ok(width(r[5]) > width(r[2]));
 });
