@@ -23,7 +23,13 @@
 <main>
 <h2 data-i18n="cls"></h2>
 <div id="lessons"></div>
+<p><span data-i18n="view"></span>: <select id="level"><option value="c" data-i18n="clin"></option><option value="p" data-i18n="phys"></option></select></p>
 <p id="story" aria-live="polite"></p>
+<p id="angle" aria-live="polite"></p>
+<h2 data-i18n="cell"></h2>
+<canvas id="cell" role="img" aria-label="neuron"></canvas>
+<h2 data-i18n="states"></h2>
+<canvas id="states" role="img" aria-label="channel states"></canvas>
 <h2 data-i18n="memb"></h2>
 <canvas id="memb" role="img" aria-label="Na+ / K+"></canvas>
 <p><button id="play" data-i18n="play"></button> <span id="count"></span></p>
@@ -36,6 +42,8 @@
 <label><span data-i18n="na"></span>: <b id="ona"></b><input type="range" id="na" min="0" max="100" value="100"></label>
 <label><span data-i18n="k"></span>: <b id="ok"></b><input type="range" id="k" min="0" max="100" value="100"></label>
 </div>
+<p data-i18n="hover"></p>
+<p id="read"></p>
 <h2 data-i18n="volt"></h2>
 <canvas id="volt" role="img" aria-label="V(t)"></canvas>
 <p><span style="color:var(--volt)">■ Hodgkin-Huxley</span> <span style="color:var(--lif)">■ Integrate-and-Fire</span></p>
@@ -66,5 +74,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script src="js/aula.js"></script>
+<script src="js/visual.js"></script>
 </body>
 </html>

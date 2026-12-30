@@ -21,3 +21,6 @@ footer{color:var(--soft);border-top:1px solid var(--line);margin-top:32px}
 #story{min-height:3em;border-left:3px solid var(--volt);padding-left:12px;max-width:70ch}
 #phase{font-family:Georgia,serif;font-size:1.2rem;color:var(--volt)}
 :focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+#cell{height:170px}#states{height:180px}#read{font-variant-numeric:tabular-nums;min-height:3em;color:var(--volt)}
+#volt,#gates,#curr{touch-action:pan-y;cursor:crosshair}#volt{height:300px}
+@media(min-width:1100px){header,main,footer{max-width:1150px}body{font-size:18px}}

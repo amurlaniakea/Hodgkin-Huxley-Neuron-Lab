@@ -61,7 +61,12 @@ function propagate({ na = 1, k = 1, N = 100, dx = 0.05, total = 8, dt = 0.002 } 
   const a = arrival[30], b = arrival[70];
   return { frames, velocity: a !== null && b !== null ? 40 * dx / (b - a) * 10 : null }; // m/s
 }
+// Fraction of channels in each state
+const channelStates = s => {
+  const open = s.m ** 3 * s.h;
+  return { na: { open, inact: 1 - s.h, closed: s.h - open }, k: { open: s.n ** 4, closed: 1 - s.n ** 4 } };
+};
 // Guided-class experiments
 const PRESETS = [[0,30,100,100],[2,45,100,100],[10,1,100,100],[10,45,100,100],[10,30,15,100],[10,1,100,20]]
   .map(([I, dur, na, k]) => ({ I, dur, na, k }));
-if (typeof module !== 'undefined') module.exports = { PRESETS, P, rates, init, step, simulate, propagate };
+if (typeof module !== 'undefined') module.exports = { channelStates, PRESETS, P, rates, init, step, simulate, propagate };

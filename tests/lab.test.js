@@ -20,7 +20,7 @@ test('tres idiomas completos y todas las claves existen', () => {
   for (const m of fs.readFileSync('index.html', 'utf8').matchAll(/data-i18n="(\w+)"/g)) assert.ok(T[m[1]], m[1]);
 });
 test('SPDX y autoría', () => {
-  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js']) {
+  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js', 'js/visual.js']) {
     const s = fs.readFileSync(f, 'utf8');
     assert.match(s, /SPDX-License-Identifier: AGPL-3\.0-or-later/); assert.match(s, /Pedro Sordo Martínez/);
   }
@@ -32,4 +32,14 @@ test('los experimentos guiados hacen lo que explican', () => {
   assert.ok(r[3].spikes >= 2);
   const width = x => x.out.filter(q => q.v > -20).length;
   assert.ok(width(r[5]) > width(r[2]));
+});
+test('los estados de canal suman 1', () => {
+  const { channelStates } = require('../js/model.js');
+  for (const q of simulate({ I: 10 }).out) {
+    const { na, k } = channelStates(q);
+    for (const s of [na, k]) {
+      assert.ok(Math.abs(Object.values(s).reduce((a, b) => a + b) - 1) < 1e-9);
+      assert.ok(Object.values(s).every(f => f >= -1e-9 && f <= 1 + 1e-9));
+    }
+  }
 });

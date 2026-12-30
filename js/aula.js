@@ -16,6 +16,7 @@ function aula(p, i) {
   $('phase').dataset.i18n = key; $('phase').textContent = T[key][lang];
   $('scrub').max = data.out.length - 1; $('scrub').value = i;
   fiPlot(s);
+  if (typeof visual === 'function') visual(p);
 }
 function fiPlot(s) {
   const id = s.na + '/' + s.k;
