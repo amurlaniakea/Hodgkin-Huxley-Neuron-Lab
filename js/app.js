@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const L = ['es', 'en', 'fr'];
 let lang = 0, data, cable, frame = 0, running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const params = () => ({ I: +$('I').value, dur: +$('dur').value, na: $('na').value / 100, k: $('k').value / 100 });
+const params = () => ({ I: +$('I').value, dur: +$('dur').value, na: $('na').value / 100, k: $('k').value / 100, temp: +$('temp').value });
 function ctx(id) {
   const c = $(id), r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight, x = c.getContext('2d');
   c.width = w * r; c.height = h * r; x.scale(r, r); x.font = '12px system-ui';
@@ -23,6 +23,7 @@ function plot(id, lines, lo, hi, cursor) {
     x.strokeStyle = css(color); x.lineWidth = 2; x.beginPath();
     data.out.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](X(p.t), Y(p[key]))); x.stroke();
   }
+  x.fillText({ volt: 'V (mV)', gates: 'm, h, n (0–1)', curr: 'I (µA/cm²)' }[id], 40, 12);
   x.strokeStyle = css('--ink'); x.lineWidth = 1; x.beginPath(); x.moveTo(X(cursor), 0); x.lineTo(X(cursor), h - 18); x.stroke();
 }
 function membrane(p) {
@@ -57,14 +58,14 @@ function axon() {
 function draw() {
   const i = frame % data.out.length, p = data.out[i];
   membrane(p); axon();
-  plot('volt', [['v', '--volt'], ['lif', '--lif']], -90, 60, p.t);
+  plot('volt', [['v', '--volt'], ['lif', '--lif']], $('zoom').checked ? -80 : -90, $('zoom').checked ? -40 : 60, p.t);
   plot('gates', [['m', '--na'], ['h', '--lif'], ['n', '--k']], 0, 1, p.t);
   if (typeof aula === 'function') aula(p, i);
 }
 function status() {
   $('count').textContent = `${T.spikes[lang]}: HH ${data.spikes} · LIF ${data.lifSpikes}`;
   $('vel').textContent = cable.velocity ? `${T.vel[lang]}: ${cable.velocity.toFixed(1)} m/s` : T.noprop[lang];
-  for (const id of ['I', 'dur', 'na', 'k']) $('o' + id).textContent = $(id).value + (id === 'na' || id === 'k' ? ' %' : '');
+  for (const id of ['I', 'dur', 'na', 'k', 'temp']) $('o' + id).textContent = $(id).value + (id === 'na' || id === 'k' ? ' %' : '');
 }
 function update(channels) {
   data = simulate(params()); if (channels) cable = propagate(params()); frame = 0; status(); draw();
@@ -78,8 +79,8 @@ setLang(navigator.language.slice(0, 2)); update(true);
 $('lang').onchange = e => { setLang(e.target.value); status(); draw(); };
 $('theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'light' ? 'dark' : 'light'; draw(); };
 $('play').onclick = () => { running = !running; };
-for (const id of ['I', 'dur', 'na', 'k']) $(id).oninput = () => update(false);
-for (const id of ['na', 'k']) $(id).onchange = () => update(true);
+for (const id of ['I', 'dur', 'na', 'k', 'temp']) $(id).oninput = () => update(false);
+for (const id of ['I', 'dur', 'na', 'k', 'temp']) $(id).onchange = () => update(true);
 addEventListener('resize', draw);
 let last = 0;
 requestAnimationFrame(function loop(now) {

@@ -20,7 +20,7 @@ test('tres idiomas completos y todas las claves existen', () => {
   for (const m of fs.readFileSync('index.html', 'utf8').matchAll(/data-i18n="(\w+)"/g)) assert.ok(T[m[1]], m[1]);
 });
 test('SPDX y autoría', () => {
-  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js', 'js/visual.js']) {
+  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js', 'js/visual.js', 'js/lab.js']) {
     const s = fs.readFileSync(f, 'utf8');
     assert.match(s, /SPDX-License-Identifier: AGPL-3\.0-or-later/); assert.match(s, /Pedro Sordo Martínez/);
   }
@@ -42,4 +42,17 @@ test('los estados de canal suman 1', () => {
       assert.ok(Object.values(s).every(f => f >= -1e-9 && f <= 1 + 1e-9));
     }
   }
+});
+test('temperatura: ~18,8 m/s a 18,5 °C (cálculo de 1952)', () => {
+  const v = propagate({ temp: 18.5 }).velocity; assert.ok(v > 17 && v < 20.5, `v=${v}`);
+});
+test('pinza de voltaje: Na+ transitorio, K+ sostenido, Na+ nulo en ENa', () => {
+  const { clamp } = require('../js/model.js'), c = clamp({ vc: 0 });
+  const peak = Math.min(...c.map(q => q.na)), end = c[1190];
+  assert.ok(peak < -500 && end.na > peak / 10 && end.k > 500);
+  assert.ok(clamp({ vc: 50 }).slice(250, 1100).every(q => Math.abs(q.na) < 1e-6));
+});
+test('periodo refractario', () => {
+  const { twoPulse } = require('../js/model.js');
+  assert.strictEqual(twoPulse({ gap: 4 }).spikes, 1); assert.strictEqual(twoPulse({ gap: 20 }).spikes, 2);
 });

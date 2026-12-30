@@ -40,6 +40,7 @@ function states(p) {
 }
 function visual(p) {
   neuron(); states(p);
+  if (typeof lab === 'function') lab();
   $('read').textContent = `t = ${p.t.toFixed(1)} ms · V = ${p.v.toFixed(1)} mV · I = ${p.I} · m = ${p.m.toFixed(2)} · h = ${p.h.toFixed(2)} · n = ${p.n.toFixed(2)} · Na⁺ = ${p.iNa.toFixed(0)} · K⁺ = ${p.iK.toFixed(0)} µA/cm²`;
 }
 for (const id of ['volt', 'gates', 'curr']) $(id).onpointermove = $(id).onpointerdown = e => {

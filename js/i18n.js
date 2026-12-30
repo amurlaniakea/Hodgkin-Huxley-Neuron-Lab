@@ -67,6 +67,15 @@ const T = {
  p5:['Al bajar gNa máxima desaparece la realimentación positiva entre V y m.','Lowering maximal gNa removes the positive feedback between V and m.','Réduire gNa maximale supprime la rétroaction positive entre V et m.'],
  c6:['La fampridina (4-aminopiridina) bloquea canales de K⁺ y se usa para mejorar la marcha en la esclerosis múltiple.','Fampridine (4-aminopyridine) blocks K⁺ channels and is used to improve walking in multiple sclerosis.','La fampridine (4-aminopyridine) bloque des canaux K⁺ et sert à améliorer la marche dans la sclérose en plaques.'],
  p6:['Con menor gK la constante de repolarización crece y el impulso se alarga.','With lower gK repolarisation slows and the spike lengthens.','Avec un gK réduit, la repolarisation ralentit et l’influx s’allonge.'],
+ temp:['Temperatura (°C), Q10 = 3','Temperature (°C), Q10 = 3','Température (°C), Q10 = 3'],
+ zoom:['Ampliar la zona subumbral','Zoom on subthreshold range','Zoomer sur la zone sous le seuil'],
+ onlyhh:['Escala solo para Hodgkin-Huxley','Scale for Hodgkin-Huxley only','Échelle pour Hodgkin-Huxley seul'],
+ quiet:['Sin estímulo: la membrana está en equilibrio y las curvas deben ser casi planas.','No stimulus: the membrane is at equilibrium, so the curves should be almost flat.','Sans stimulus : la membrane est à l’équilibre, les courbes doivent être presque plates.'],
+ axnote:['En el axón, la corriente del slider se multiplica por 20 y entra en los primeros 2,5 mm desde t = 0.','In the axon, the slider current is multiplied by 20 and enters the first 2.5 mm from t = 0.','Dans l’axone, le courant du curseur est multiplié par 20 et entre dans les 2,5 premiers mm dès t = 0.'],
+ vc:['Pinza de voltaje: fija V y mide las corrientes','Voltage clamp: hold V and measure the currents','Voltage imposé : fixez V et mesurez les courants'],
+ vcv:['Escalón desde −65 mV hasta (mV)','Step from −65 mV to (mV)','Saut de −65 mV à (mV)'],
+ pp:['Doble pulso: periodo refractario (15 µA/cm², 1 ms cada uno)','Paired pulse: refractory period (15 µA/cm², 1 ms each)','Double impulsion : période réfractaire (15 µA/cm², 1 ms chacune)'],
+ gap:['Separación entre pulsos (ms)','Interval between pulses (ms)','Intervalle entre impulsions (ms)'],
  refs:['Fuentes','Sources','Sources'], code:['Código en GitHub','Source on GitHub','Code sur GitHub'],
  motto:['«Tecnósfera al servicio de la Biósfera.» «La Paz Es El Camino.»','“Technosphere in service of the Biosphere.” “Peace Is The Way.”','« La technosphère au service de la biosphère. » « La paix est le chemin. »']
 };

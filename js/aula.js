@@ -19,19 +19,19 @@ function aula(p, i) {
   if (typeof visual === 'function') visual(p);
 }
 function fiPlot(s) {
-  const id = s.na + '/' + s.k;
+  const id = s.na + '/' + s.k + '/' + s.temp;
   if (!curve || curve.id !== id) {
     curve = { id, pts: Array.from({ length: 21 }, (_, j) => {
-      const r = simulate({ I: j * 2, dur: 200, total: 205, na: s.na, k: s.k });
+      const r = simulate({ I: j * 2, dur: 200, total: 205, na: s.na, k: s.k, temp: s.temp });
       return [j * 2, r.spikes * 5, r.lifSpikes * 5];
     }) };
   }
-  const [x, w, h] = ctx('fi'), max = Math.max(50, ...curve.pts.flatMap(q => q.slice(1)));
+  const [x, w, h] = ctx('fi'), max = Math.max(50, ...curve.pts.flatMap(q => q.slice(1, $('onlyhh').checked ? 2 : 3)));
   const X = I => 36 + I / 40 * (w - 46), Y = f => h - 20 - f / max * (h - 34);
   x.fillStyle = css('--soft');
   for (const I of [0, 10, 20, 30]) x.fillText(I, X(I), h - 5);
   x.fillText('µA/cm²', w - 48, h - 5); x.fillText(max + ' Hz', 2, 12); x.fillText('0', 20, h - 20);
-  [[1, '--volt'], [2, '--lif']].forEach(([col, color]) => {
+  ($('onlyhh').checked ? [[1, '--volt']] : [[1, '--volt'], [2, '--lif']]).forEach(([col, color]) => {
     x.strokeStyle = css(color); x.lineWidth = 2; x.beginPath();
     curve.pts.forEach((q, j) => x[j ? 'lineTo' : 'moveTo'](X(q[0]), Y(q[col]))); x.stroke();
   });
@@ -41,7 +41,7 @@ function lesson(n) {
   for (const [key, val] of Object.entries(PRESETS[n])) $(key).value = val;
   [...$('lessons').children].forEach((b, j) => b.setAttribute('aria-pressed', j === n));
   $('story').dataset.i18n = 'l' + (n + 1); $('story').textContent = T['l' + (n + 1)][lang];
-  running = true; update(true);
+  $('temp').value = 6.3; running = true; update(true);
 }
 PRESETS.forEach((_, n) => {
   const b = document.createElement('button');
