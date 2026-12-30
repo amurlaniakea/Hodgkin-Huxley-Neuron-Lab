@@ -1,0 +1,27 @@
+/* SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+'use strict';
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs');
+const { init, simulate, propagate } = require('../js/model.js');
+const T = require('../js/i18n.js');
+test('reposo estable', () => { assert.ok(Math.abs(simulate({ I: 0 }).out.at(-1).v + 65) < 0.5); assert.ok(init().h > 0.5); });
+test('disparo repetitivo y todo o nada', () => {
+  assert.ok(simulate({ I: 10 }).spikes >= 2);
+  assert.strictEqual(simulate({ I: 1 }).spikes, 0);
+});
+test('sin Na+ (TTX) no hay impulso', () => assert.strictEqual(simulate({ na: 0 }).spikes, 0));
+test('LIF bajo reobase no dispara', () => assert.strictEqual(simulate({ I: 2 }).lifSpikes, 0));
+test('velocidad de conducción plausible', () => {
+  const v = propagate().velocity; assert.ok(v > 10 && v < 15, `v=${v}`);
+  assert.strictEqual(propagate({ na: 0 }).velocity, null);
+});
+test('tres idiomas completos y todas las claves existen', () => {
+  for (const [k, v] of Object.entries(T)) assert.ok(v.length === 3 && v.every(Boolean), k);
+  for (const m of fs.readFileSync('index.html', 'utf8').matchAll(/data-i18n="(\w+)"/g)) assert.ok(T[m[1]], m[1]);
+});
+test('SPDX y autoría', () => {
+  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js']) {
+    const s = fs.readFileSync(f, 'utf8');
+    assert.match(s, /SPDX-License-Identifier: AGPL-3\.0-or-later/); assert.match(s, /Pedro Sordo Martínez/);
+  }
+});

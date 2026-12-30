@@ -1,0 +1,64 @@
+/* SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+'use strict';
+const P = { C: 1, gNa: 120, gK: 36, gL: 0.3, ENa: 50, EK: -77, EL: -54.387, rest: -65 };
+// x/(1-e^(-x/y)) with its limit at x=0
+const vtrap = (x, y) => Math.abs(x / y) < 1e-6 ? y + x / 2 : x / (1 - Math.exp(-x / y));
+function rates(v) {
+  return {
+    am: 0.1 * vtrap(v + 40, 10), bm: 4 * Math.exp(-(v + 65) / 18),
+    ah: 0.07 * Math.exp(-(v + 65) / 20), bh: 1 / (1 + Math.exp(-(v + 35) / 10)),
+    an: 0.01 * vtrap(v + 55, 10), bn: 0.125 * Math.exp(-(v + 65) / 80)
+  };
+}
+function init() {
+  const r = rates(P.rest);
+  return { v: P.rest, m: r.am / (r.am + r.bm), h: r.ah / (r.ah + r.bh), n: r.an / (r.an + r.bn) };
+}
+// One Euler step; k = fraction of channels available (TTX lowers na, TEA lowers k)
+function step(s, I, dt, k = { na: 1, k: 1 }) {
+  const r = rates(s.v);
+  const gNa = P.gNa * k.na * s.m ** 3 * s.h, gK = P.gK * k.k * s.n ** 4;
+  const ion = gNa * (s.v - P.ENa) + gK * (s.v - P.EK) + P.gL * (s.v - P.EL);
+  s.v += dt * (I - ion) / P.C;
+  s.m += dt * (r.am * (1 - s.m) - r.bm * s.m);
+  s.h += dt * (r.ah * (1 - s.h) - r.bh * s.h);
+  s.n += dt * (r.an * (1 - s.n) - r.bn * s.n);
+  return s;
+}
+// Single compartment HH next to a leaky integrate-and-fire neuron, same stimulus
+function simulate({ I = 10, dur = 30, total = 50, na = 1, k = 1, dt = 0.01 } = {}) {
+  const s = init(), out = [], lif = { v: -65, ref: 0 };
+  let spikes = 0, lifSpikes = 0, above = false;
+  const every = Math.round(0.1 / dt);
+  for (let i = 0; i <= Math.round(total / dt); i++) {
+    const t = i * dt, Iin = t >= 5 && t < 5 + dur ? I : 0;
+    step(s, Iin, dt, { na, k });
+    if (s.v > 0 && !above) { spikes++; above = true; } else if (s.v < -30) above = false;
+    let fired = false;
+    if (lif.ref > 0) lif.ref -= dt;
+    else {
+      lif.v += dt * (Iin - P.gL * (lif.v + 65)) / P.C;
+      if (lif.v >= -55) { fired = true; lifSpikes++; lif.v = -70; lif.ref = 2; }
+    }
+    if (i % every === 0 || fired) out.push({ t, I: Iin, v: s.v, m: s.m, h: s.h, n: s.n, lif: fired ? 30 : lif.v });
+  }
+  return { out, spikes, lifSpikes };
+}
+// Cable equation along a squid axon (radius 238 µm, Ri 35.4 Ω·cm, 6.3 °C)
+function propagate({ na = 1, k = 1, N = 100, dx = 0.05, total = 8, dt = 0.002 } = {}) {
+  const D = 1000 * 0.0238 / (2 * 35.4), cells = Array.from({ length: N }, init);
+  const frames = [], arrival = Array(N).fill(null), every = Math.round(0.05 / dt);
+  for (let i = 0; i <= Math.round(total / dt); i++) {
+    const v = cells.map(c => c.v), t = i * dt;
+    for (let j = 0; j < N; j++) {
+      const axial = D * ((v[j - 1] ?? v[j]) - 2 * v[j] + (v[j + 1] ?? v[j])) / (dx * dx);
+      step(cells[j], axial + (j < 5 && t < 0.5 ? 200 : 0), dt, { na, k });
+      if (arrival[j] === null && cells[j].v > 0) arrival[j] = t;
+    }
+    if (i % every === 0) frames.push(cells.map(c => c.v));
+  }
+  const a = arrival[30], b = arrival[70];
+  return { frames, velocity: a !== null && b !== null ? 40 * dx / (b - a) * 10 : null }; // m/s
+}
+if (typeof module !== 'undefined') module.exports = { P, rates, init, step, simulate, propagate };

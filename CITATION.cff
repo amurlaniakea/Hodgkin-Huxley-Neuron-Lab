@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usas este software, cítalo así."
+title: Hodgkin-Huxley Neuron Lab
+type: software
+authors:
+  - family-names: Sordo Martínez
+    given-names: Pedro
+    email: amurlaniakea@gmail.com
+license: AGPL-3.0-or-later
+repository-code: https://github.com/amurlaniakea/Hodgkin-Huxley-Neuron-Lab
