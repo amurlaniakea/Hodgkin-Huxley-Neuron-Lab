@@ -20,7 +20,7 @@ test('tres idiomas completos y todas las claves existen', () => {
   for (const m of fs.readFileSync('index.html', 'utf8').matchAll(/data-i18n="(\w+)"/g)) assert.ok(T[m[1]], m[1]);
 });
 test('SPDX y autoría', () => {
-  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js', 'js/visual.js', 'js/lab.js']) {
+  for (const f of ['index.html', 'css/styles.css', 'js/model.js', 'js/i18n.js', 'js/app.js', 'js/aula.js', 'js/visual.js', 'js/lab.js', 'js/quiz.js']) {
     const s = fs.readFileSync(f, 'utf8');
     assert.match(s, /SPDX-License-Identifier: AGPL-3\.0-or-later/); assert.match(s, /Pedro Sordo Martínez/);
   }
@@ -55,4 +55,8 @@ test('pinza de voltaje: Na+ transitorio, K+ sostenido, Na+ nulo en ENa', () => {
 test('periodo refractario', () => {
   const { twoPulse } = require('../js/model.js');
   assert.strictEqual(twoPulse({ gap: 4 }).spikes, 1); assert.strictEqual(twoPulse({ gap: 20 }).spikes, 2);
+});
+test('cuestionario: cada pregunta tiene tres opciones y una respuesta válida', () => {
+  const list = fs.readFileSync('js/quiz.js', 'utf8').match(/ANSWERS = \[([^\]]+)\]/)[1].split(',').map(Number);
+  list.forEach((good, i) => { assert.ok(good >= 0 && good < 3); for (const k of [`z${i}`, `z${i}o0`, `z${i}o1`, `z${i}o2`]) assert.ok(T[k], k); });
 });

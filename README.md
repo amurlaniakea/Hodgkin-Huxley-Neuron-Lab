@@ -3,6 +3,8 @@
 **Demo:** https://amurlaniakea.github.io/Hodgkin-Huxley-Neuron-Lab/
 
 ## Español
+Teoría, guía del profesorado y autoevaluación.
+
 Pinza de voltaje, doble pulso (periodo refractario) y temperatura.
 
 Clase guiada con 6 experimentos, fases en directo, corrientes iónicas, curva f–I, control del tiempo y exportación CSV.
@@ -12,6 +14,8 @@ Uso: abre `index.html` o `python3 -m http.server 8000`. Tests: `node --test test
 Límites: axón gigante de calamar a 6,3 °C por defecto (Q10 = 3 para otras temperaturas), integración de Euler explícita; no es una herramienta clínica.
 
 ## English
+Theory, teacher guide and self-test.
+
 Voltage clamp, paired pulses (refractory period) and temperature.
 
 Six guided experiments, live phases, ionic currents, f–I curve, time scrubbing and CSV export.
@@ -21,6 +25,8 @@ Run: open `index.html` or `python3 -m http.server 8000`. Tests: `node --test tes
 Limits: squid giant axon at 6.3 °C, explicit Euler integration; not a clinical tool.
 
 ## Français
+Théorie, guide de l’enseignant et auto-évaluation.
+
 Voltage imposé, double impulsion (période réfractaire) et température.
 
 Six expériences guidées, phases en direct, courants ioniques, courbe f–I, contrôle du temps et export CSV.

@@ -25,3 +25,8 @@ footer{color:var(--soft);border-top:1px solid var(--line);margin-top:32px}
 #volt,#gates,#curr{touch-action:pan-y;cursor:crosshair}#volt{height:300px}
 @media(min-width:1100px){header,main,footer{max-width:1150px}body{font-size:18px}}
 #clamp,#pulse{height:220px}input[type=checkbox]{width:auto}#quiet{border-left:3px solid var(--na);padding-left:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:20px;background:var(--panel)}
+summary{cursor:pointer;font:1.2rem Georgia,serif}li{margin:6px 0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px}fieldset button{margin:4px 8px 4px 0;cursor:pointer}
+fieldset.right{border-color:#2ecc71}fieldset.wrong{border-color:#ff6f61}
+#story:empty{display:none}
